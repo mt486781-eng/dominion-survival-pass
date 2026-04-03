@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Dominion Survival Pass</title>
+ 
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:20px;
+font-size:30px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#22c55e;
+color:white;
+cursor:pointer;
+}
+
+.progress{
+width:100%;
+height:25px;
+background:#334155;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:25px;
+width:0%;
+background:#22c55e;
+}
+
+.quest{
+background:#1e293b;
+margin:10px;
+padding:15px;
+border-radius:8px;
+}
+
+.reward{
+background:#334155;
+margin:10px;
+padding:10px;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🦖 Dominion Survival Pass</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input id="username" placeholder="Digite seu nome">
+<br><br>
+<button onclick="login()">Entrar</button>
+
+</div>
+
+<div class="card">
+
+<h2>Jogador: <span id="player">---</span></h2>
+
+Nível: <span id="level">1</span>  
+<br>
+XP: <span id="xp">0</span> / 100
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎯 Quests</h2>
+
+<div class="quest">
+Sobreviver 15 minutos  
+<br>
+<button onclick="quest(25)">Completar +25XP</button>
+</div>
+
+<div class="quest">
+Caçar 2 dinos  
+<br>
+<button onclick="quest(40)">Completar +40XP</button>
+</div>
+
+<div class="quest">
+Explorar nova área  
+<br>
+<button onclick="quest(50)">Completar
++50XP</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🏆 Recompensas</h2>
+
+<div class="reward">Nível 2 → 100 moedas</div>
+<div class="reward">Nível 3 → Skin rara</div>
+<div class="reward">Nível 5 → Dino especial</div>
+
+</div>
+
+<div class="card">
+
+<h2>💳 Comprar Passe</h2>
+
+<p>Dominion Survival Pass Premium</p>
+
+<button onclick="buyPass()">Comprar Passe</button>
+
+<p id="passStatus">Passe: Gratuito</p>
+
+</div>
+</div>
+
+<script>
+
+let xp = localStorage.getItem("xp") || 0
+let level = localStorage.getItem("level") || 1
+let player = localStorage.getItem("player") || ""
+let pass = localStorage.getItem("pass") || "free"
+
+document.getElementById("xp").innerText = xp
+document.getElementById("level").innerText = level
+document.getElementById("player").innerText = player
+
+updateBar()
+
+function login(){
+
+let name = document.getElementById("username").value
+
+localStorage.setItem("player",name)
+
+document.getElementById("player").innerText = name
+
+}
+
+function quest(points){
+
+xp = Number(xp) + points
+
+if(xp >= 100){
+xp -= 100
+level++
+alert("🔥 Subiu para nível " + level)
+}
+
+localStorage.setItem("xp",xp)
+localStorage.setItem("level",level)
+
+document.getElementById("xp").innerText = xp
+document.getElementById("level").innerText = level
+
+updateBar()
+
+}
+
+function updateBar(){
+
+let percent = xp
+
+document.getElementById("bar").style.width = percent + "%"
+
+}
+
+function buyPass(){
+
+pass = "premium"
+
+localStorage.setItem("pass","premium")
+
+document.getElementById("passStatus").innerText = "Passe: Premium"
+
+alert("Você comprou o Dominion Survival Pass!")
+
+}
+
+if(pass == "premium"){
+document.getElementById("passStatus").innerText = "Passe: Premium"
+}
+
+</script>
+
+</body>
+</html>
